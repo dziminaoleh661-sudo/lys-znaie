@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Лис Знає — український новинний застосунок">
+<title>Лис Знає 🦊 — Новини</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f5f9;color:#172033}
+header{background:#101827;color:white;padding:22px 18px 25px;border-radius:0 0 25px 25px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800}
+.fox{font-size:35px}
+.tag{color:#aab6c9;font-size:12px;margin-top:5px}
+.live{background:#203c34;color:#69e2a3;padding:7px 11px;border-radius:20px;font-size:11px}
+h1{font-size:27px;margin-top:28px;line-height:1.25}
+.sub{color:#b6c1d2;margin-top:9px;font-size:14px}
+.search{margin-top:22px;background:white;border-radius:13px;display:flex;padding:14px;gap:10px}
+.search input{border:0;outline:0;width:100%;font-size:15px;color:#172033}
+main{padding:20px 16px 90px;max-width:750px;margin:auto}
+.section{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.section h2{font-size:21px}
+.date{font-size:12px;color:#7b8799}
+.categories{display:flex;gap:9px;overflow-x:auto;padding-bottom:18px}
+.cat{border:0;background:white;color:#536078;padding:10px 17px;border-radius:22px;white-space:nowrap;font-size:13px}
+.cat.active{background:#172a47;color:white}
+.feature{background:linear-gradient(135deg,#183c62,#356d91);border-radius:19px;padding:23px;color:white;margin-bottom:25px}
+.feature small{color:#b9d9ef}
+.feature h2{font-size:24px;line-height:1.3;margin:13px 0}
+.feature p{font-size:13px;color:#d6e5f2;line-height:1.5}
+.label{display:inline-block;background:#ffffff25;padding:7px 10px;border-radius:8px;font-size:11px}
+.news{display:grid;gap:13px}
+.card{background:white;border-radius:16px;padding:17px;box-shadow:0 3px 15px #17203308}
+.card-top{display:flex;justify-content:space-between;color:#8490a2;font-size:11px;margin-bottom:12px}
+.card h3{font-size:17px;line-height:1.4;margin-bottom:9px}
+.card p{font-size:13px;color:#69758a;line-height:1.5}
+.card-bottom{display:flex;justify-content:space-between;margin-top:15px;color:#8792a3;font-size:11px}
+.read{color:#2876c7;font-weight:bold}
+footer{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:13px 5px calc(13px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #0000000c}
+footer button{border:0;background:none;color:#657187;font-size:12px}
+footer button span{display:block;font-size:21px;margin-bottom:4px}
+footer button.active{color:#2374c8;font-weight:bold}
+.empty{text-align:center;padding:30px;color:#7b8799}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div>
+   <div class="logo"><span class="fox">🦊</span> Лис Знає</div>
+   <div class="tag">ТВОЇ НОВИНИ. ТВОЯ УКРАЇНА.</div>
+  </div>
+  <span class="live">● ONLINE</span>
+ </div>
+ <h1>Будь у курсі<br>найважливішого!</h1>
+ <p class="sub">Новини України та світу в одному місці.</p>
+ <div class="search">
+  <span>🔎</span>
+  <input id="search" placeholder="Пошук новин..." oninput="render()">
+ </div>
+</header>
+<main>
+ <div class="section">
+  <h2>Головне</h2>
+  <span class="date" id="today"></span>
+ </div>
+ <div class="categories">
+  <button class="cat active" onclick="choose('Усі',this)">Усі</button>
+  <button class="cat" onclick="choose('Україна',this)">🇺🇦 Україна</button>
+  <button class="cat" onclick="choose('Світ',this)">🌍 Світ</button>
+  <button class="cat" onclick="choose('Технології',this)">💻 Технології</button>
+  <button class="cat" onclick="choose('Спорт',this)">⚽ Спорт</button>
+ </div>
+ <div class="feature">
+  <span class="label">🦊 ЛИС ЗНАЄ</span>
+  <h2>Інформація, яка має значення</h2>
+  <p>Твій сучасний простір для новин, важливих подій та цікавих історій.</p>
+ </div>
+ <div class="section">
+  <h2>Останні новини</h2>
+  <span class="date">Огляд</span>
+ </div>
+ <div class="news" id="news"></div>
+</main>
+<footer>
+ <button class="active"><span>🏠</span>Головна</button>
+ <button onclick="document.getElementById('search').focus()"><span>🔎</span>Пошук</button>
+ <button onclick="alert('Розділ буде додано в наступному оновленні!')"><span>⭐</span>Обране</button>
+ <button onclick="alert('Дякуємо, що користуєтеся Лис Знає!')"><span>👤</span>Профіль</button>
+</footer>
+<script>
+const articles=[
+{cat:'Україна',title:'Україна: головні події дня',desc:'Тут з’являтимуться актуальні новини з українських джерел.',time:'Огляд'},
+{cat:'Світ',title:'Головні події у світі',desc:'Важлива інформація про події у різних країнах світу.',time:'Огляд'},
+{cat:'Технології',title:'Новини технологій та інновацій',desc:'Нові розробки, цифровий світ та сучасні технології.',time:'Огляд'},
+{cat:'Спорт',title:'Спортивні події та результати',desc:'Останні спортивні новини та цікаві події.',time:'Огляд'},
+{cat:'Україна',title:'Цікаве про Україну',desc:'Люди, культура, суспільство та важливі історії.',time:'Огляд'}
+];
+let category='Усі';
+function choose(cat,el){
+ category=cat;
+ document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));
+ el.classList.add('active');
+ render();
+}
+function render(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const list=articles.filter(a=>(category==='Усі'||a.cat===category)&&(a.title.toLowerCase().includes(q)||a.desc.toLowerCase().includes(q)));
+ document.getElementById('news').innerHTML=list.length?list.map(a=>`
+ <article class="card">
+ <div class="card-top"><span>${a.cat}</span><span>${a.time}</span></div>
+ <h3>${a.title}</h3>
+ <p>${a.desc}</p>
+ <div class="card-bottom"><span>Лис Знає 🦊</span><span class="read">Детальніше →</span></div>
+ </article>`).join(''):'<div class="empty">Новин не знайдено 🦊</div>';
+}
+document.getElementById('today').textContent=new Date().toLocaleDateString('uk-UA');
+render();
+</script>
+</body>
+</html>
